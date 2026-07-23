@@ -10,6 +10,10 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
 authors = [{ name = "Darshini" }]
+dependencies = [
+    "pandas>=1.5",
+    "matplotlib>=3.6",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/simple_eda"]
