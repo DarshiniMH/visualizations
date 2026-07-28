@@ -23,6 +23,6 @@ A tiny matplotlib wrapper. It is a design system, not a plotting engine.
 
 ## Commands
 - Install: python -m pip install -e .
-- Examples: python examples/gallery.py
 - Tests: pytest -q
 - Build: python -m build && python -m twine check dist/*
+- Demo: examples/gapminder_presentation.ipynb (Colab notebook)

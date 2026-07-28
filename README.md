@@ -6,8 +6,6 @@ Most plotting libraries make every dataset look the same. This one enforces a sm
 of rules about what to remove and what to label, so every chart makes an argument
 instead of just displaying numbers.
 
-![highlight chart example](examples/highlight.png)
-
 ## Install
 
 ```bash
@@ -47,9 +45,8 @@ pandas Series), so no adapter is needed:
 
 ```python
 import pandas as pd
-df = pd.read_csv("gapminder.csv")
-d07 = df[df.year == 2007]
-dv.ranked_bars(ax, list(d07.country), list(d07.lifeExp), focus="Swaziland")
+df = pd.read_csv("your_data.csv")
+dv.ranked_bars(ax, list(df["name"]), list(df["value"]), focus="Some name")
 ```
 
 ## Charts
@@ -66,8 +63,8 @@ Four everyday chart types, plus one that isn't in the usual toolkit:
 
 Support: `canvas()`, `frame()`, `label_point()`, `threshold()`, `save()`.
 
-See [`examples/gallery.py`](examples/gallery.py) for all five rendered on real
-Gapminder data.
+See [`examples/gapminder_presentation.ipynb`](examples/gapminder_presentation.ipynb)
+for all five rendered on real Gapminder data (runs in Colab).
 
 ## Design rules
 
@@ -100,7 +97,6 @@ The semantic palette (all one muted, editorial saturation so they harmonise):
 
 ```bash
 python -m pip install -e .
-python examples/gallery.py
 pytest -q
 ```
 
