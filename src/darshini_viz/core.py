@@ -148,28 +148,36 @@ def distribution(ax, values, bins=28, mark=None, mark_label=None, above=True,
                 mark_label, fontsize=8.8, family=FONT, color=INK, va="top", zorder=6)
 
 
-def paired_dots(ax, labels, a, b, a_name="A", b_name="B", show_values=(0, -1),
-                accent=None, start=None):
-    """Two dots joined by a dotted rule; haloed so near-ties stay legible."""
+def paired_dots(ax, labels, a, b, a_name="A", b_name="B", accent=None, start=None,
+                show_delta=True, bands=False):
+    """Two dots joined by a thick rounded bar; the gap is printed on the bar.
+
+    Set bands=True to shade each series' mean +/- one standard deviation, with a
+    line at the mean -- a compact reference for where each group typically sits.
+    """
     accent = accent or ACCENT
-    start = start or FAINT
+    start = start or VIOLET
+    a = np.asarray(a, dtype=float); b = np.asarray(b, dtype=float)
     y = np.arange(len(labels))[::-1]
+    if bands:
+        for s, col in ((a, start), (b, accent)):
+            m, sd = s.mean(), s.std()
+            ax.axvspan(m - sd, m + sd, color=col, alpha=0.07, zorder=0)
+            ax.axvline(m, color=col, lw=1.1, alpha=0.5, zorder=1)
     for i, yy in enumerate(y):
-        ax.plot([min(a[i], b[i]), max(a[i], b[i])], [yy] * 2, color=GRID,
-                lw=0.9, ls=(0, (1, 2)), zorder=2)
-    ax.scatter(a, y, s=54, color=start, edgecolor=PAPER, lw=1.1, zorder=4)
-    ax.scatter(b, y, s=54, color=accent, edgecolor=PAPER, lw=1.1, zorder=5)
+        ax.plot([a[i], b[i]], [yy, yy], color="#DADADA", lw=7.5,
+                solid_capstyle="round", zorder=2)
+        if show_delta:
+            ax.text((a[i] + b[i]) / 2, yy, f"Δ {abs(b[i] - a[i]):.0f}",
+                    ha="center", va="center", fontsize=7, family=FONT,
+                    color=SUB, zorder=3)
+    ax.scatter(a, y, s=95, color=start, edgecolor=PAPER, lw=1.0, zorder=4)
+    ax.scatter(b, y, s=95, color=accent, edgecolor=PAPER, lw=1.0, zorder=5)
     ax.set_yticks(y); ax.set_yticklabels(labels, family=FONT, fontsize=9)
     ax.tick_params(axis="y", colors=INK)
-    span = np.ptp(ax.get_xlim())
-    for i in show_values:
-        ax.text(a[i] - span * .022, y[i], f"{a[i]:.0f}", ha="right", va="center",
-                fontsize=8.6, family=FONT, color=SUB, zorder=6)
-        ax.text(b[i] + span * .022, y[i], f"{b[i]:.0f}", ha="left", va="center",
-                fontsize=8.6, family=FONT, color=INK, zorder=6)
-    for val, name, col in ((a, a_name, SUB), (b, b_name, accent)):
-        ax.text(np.mean(val), len(labels) - 0.4, name, ha="center", va="bottom",
-                fontsize=8.8, fontweight="bold", family=FONT, color=col)
+    for val, name, col in ((a, a_name, start), (b, b_name, accent)):
+        ax.text(val.mean(), len(labels) - 0.4, name, ha="center", va="bottom",
+                fontsize=9, fontweight="bold", family=FONT, color=col)
 
 
 def label_point(ax, x, y, text, dy=0.03, bold=True):
