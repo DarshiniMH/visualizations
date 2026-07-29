@@ -1,13 +1,24 @@
 # darshini-viz
 
-**Charts that argue a point** — a tiny matplotlib design system where every chart makes
-an argument instead of just showing numbers.
+**What if every chart had to make a point, instead of just showing numbers?**
+darshini-viz is a small matplotlib library I built that enforces exactly one visual argument per chart.
 
-![the five charts](assets/gallery.png)
+![My five house charts, one design language](assets/gallery.png)
+<sup>The five charts, rendered on Gapminder life-expectancy data.</sup>
 
-Most plotting libraries make every dataset look the same. `darshini-viz` fixes the
-*style* — one typeface, no box, dotted gridlines, labels sitting on the data, grey for
-context — and lets you pick **one colour per chart** to match what it's arguing.
+## What it does
+
+I wanted charts that argue a claim the way good newspaper graphics do — where your eye lands on the point before you read a word. So I fixed the *style* and made *colour* the only thing that changes, chosen per chart to fit the story. Grey always means context; the one colour is the claim. The result is five charts that read as one family:
+
+| Function | I reach for it when… | Kind |
+|---|---|---|
+| `highlight()` | many lines and one of them is the story | line |
+| `ranked_bars()` | I'm comparing magnitudes across categories | bar |
+| `scatter_labeled()` | a relationship where a few points deserve names | scatter |
+| `distribution()` | one variable with a threshold worth arguing about | histogram |
+| `paired_dots()` | two values per row and the gap is the point | dumbbell |
+
+On the Gapminder demo they surface the story without me labelling everything: China gained **29 years** of life expectancy from 1952 to 2007, **58%** of countries crossed **70**, and Zimbabwe *lost* **5 years** while Oman gained **38**.
 
 ## Install
 
@@ -15,12 +26,11 @@ context — and lets you pick **one colour per chart** to match what it's arguin
 pip install "git+https://github.com/DarshiniMH/visualizations.git"
 ```
 
-> Not on PyPI yet, so install straight from GitHub — this works anywhere, including a
-> Colab notebook. Only dependencies are matplotlib and numpy.
+Not on PyPI yet, so I install straight from GitHub — this works anywhere, including a Colab notebook. The only dependencies are matplotlib and numpy.
 
-## Quick start
+## Quickstart
 
-A complete, runnable example — paste it and you get a chart:
+Paste this and you get a chart:
 
 ```python
 import numpy as np
@@ -34,70 +44,52 @@ lifeexp = {
 
 fig, ax = dv.canvas()
 ax.set_xlim(1952, 2007); ax.set_ylim(40, 82)
-dv.highlight(ax, years, lifeexp, focus="China", accent=dv.TEAL)   # colour only China
+dv.highlight(ax, years, lifeexp, focus="China", accent=dv.TEAL)  # colour only China
 dv.frame(fig, ax, "China nearly caught up in fifty years",
          "Life expectancy at birth", source="Source: Gapminder", unit="years")
 dv.save(fig, "china.png")
 ```
 
-Every chart takes an `accent=` colour, so you choose the colour to fit the story:
-`dv.CLAY` for a shortfall, `dv.GREEN` for good news, `dv.AMBER` to spotlight exceptions —
-or any hex you like.
+Every chart takes an `accent=` colour, so I match the colour to the story — `dv.CLAY` for a shortfall, `dv.GREEN` for good news, `dv.AMBER` to spotlight exceptions, or any hex.
 
-## The five charts
+## How it works
 
-Four everyday chart types, plus one that isn't in the usual toolkit. Each is shown below
-on real [Gapminder](https://www.gapminder.org/) data.
+The point is that the style is a system I don't get to re-decide per chart; only the colour flexes.
 
-<table>
-<tr>
-<td width="50%"><img src="assets/highlight.png" alt="highlight"><br>
-<b><code>highlight()</code></b> — line. Many series, one coloured; the rest greyed.</td>
-<td width="50%"><img src="assets/ranked_bars.png" alt="ranked_bars"><br>
-<b><code>ranked_bars()</code></b> — bar. Sorted magnitudes, one highlighted.</td>
-</tr>
-<tr>
-<td width="50%"><img src="assets/scatter.png" alt="scatter_labeled"><br>
-<b><code>scatter_labeled()</code></b> — scatter. A grey cloud; only a few points named.</td>
-<td width="50%"><img src="assets/distribution.png" alt="distribution"><br>
-<b><code>distribution()</code></b> — histogram. Colours only the region past a threshold.</td>
-</tr>
-<tr>
-<td width="50%"><img src="assets/paired_dots.png" alt="paired_dots"><br>
-<b><code>paired_dots()</code></b> — dumbbell. Two values per row; the gap is the point.</td>
-<td width="50%"><b>Support:</b> <code>canvas()</code>, <code>frame()</code>,
-<code>label_point()</code>, <code>threshold()</code>, <code>save()</code>.<br><br>
-See <a href="examples/gapminder_presentation.ipynb">the notebook</a> to reproduce all
-five in Colab.</td>
-</tr>
-</table>
+1. **Grey is context, colour is the claim.** Everything not being argued about is grey, so the eye finds the point first.
+2. **Colour is semantic, and per chart.** The skeleton is identical everywhere; the accent changes to fit the data.
+3. **Labels sit on the data, never in a legend** — at the end of a line, next to a dot.
+4. **No box. Dotted grey gridlines on one axis. Units in words on one tick. Only the extremes labelled.**
 
-## The idea
+The palette is one muted, editorial saturation so the accents harmonise:
 
-The *style* is a fixed system; only *colour* changes from chart to chart.
-
-- **Grey is always context, colour is always the claim.** Whatever isn't being argued
-  about is grey, so your eye finds the point before you read a word.
-- **Colour is semantic, per chart.** The skeleton is identical everywhere; the accent is
-  chosen to match the data. So the five read as one family without looking uniform.
-- **No legends** — labels sit on the data. **No box.** **Dotted grey gridlines**, on one
-  axis. **Units in words**, on one tick. **Label the extremes**, not everything.
-
-The palette (all one muted, editorial saturation, so they harmonise):
-
-| Name | Use it for | | Name | Use it for |
+| Colour | For | | Colour | For |
 |---|---|---|---|---|
-| `TEAL` (default) | a steady claim | | `GREEN` | good-news majority |
-| `CLAY` | alarm, a shortfall | | `BLUE` | cool, the past |
+| `TEAL` (default) | a steady claim | | `GREEN` | the good-news majority |
+| `CLAY` | a shortfall | | `BLUE` | the past |
 | `AMBER` | the exceptions | | `VIOLET` | a distinct marker |
 
-## Development
+## What's in the repo
 
-```bash
-python -m pip install -e .
-pytest -q
-```
+| Path | What it is |
+|---|---|
+| `src/darshini_viz/core.py` | the whole library — one 200-line module |
+| `tests/test_smoke.py` | smoke tests |
+| `examples/gapminder_presentation.ipynb` | a Colab notebook that reproduces all five charts |
+| `assets/` | the images in this README |
 
-## License
+## Notes & caveats
 
-MIT
+- **Not on PyPI yet** — install from GitHub.
+- **matplotlib + numpy only, on purpose.** No maps or geographic charts; that needs a heavy geo dependency and I chose to keep the library small.
+- **Fonts.** The house font is Lato; on a machine without it (like Colab) it falls back to DejaVu Sans. That's deliberate — a fallback chain beats a broken chart.
+- **The Gapminder demo data stops at 2007**, so it's historical, not current.
+
+## What I took away
+
+The hardest part wasn't drawing the charts — it was deciding what to *remove*. Once the style was fixed, every chart got easier, because I wasn't re-litigating fonts and gridlines each time; I only picked a colour. I also learned the difference between a script and a library the hard way: my charts looked right locally because I happened to have Lato installed, and fell back to a different font the moment anyone else ran them. A library has to work on someone else's machine, not just mine.
+
+## References
+
+- Data: [Gapminder](https://www.gapminder.org/)
+- License: [MIT](LICENSE)
