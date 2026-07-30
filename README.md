@@ -1,36 +1,36 @@
 # darshini-viz
 
 **What if every chart had to make a point, instead of just showing numbers?**
-darshini-viz is a small matplotlib library I built that enforces exactly one visual argument per chart.
+darshini-viz is a small matplotlib library I built that beautifies ordinary charts: it applies one opinionated design system so any plot reads like an editorial graphic — whatever data you bring.
 
 ## The five charts
 
-Each is rendered on real [Gapminder](https://www.gapminder.org/) data. The style — typeface, no box, dotted gridlines, labels on the data, grey for context — is identical across all five; only the **colour** changes to fit what the chart is arguing.
+The library covers the everyday chart types. The *style* — typeface, no box, dotted gridlines, labels on the data, grey for context — is identical across all of them; only the **colour** changes to fit what a chart is arguing. The images below are just illustrative demos on made-up numbers.
 
-### 1. `highlight()` — line
-Many series, one is the story: everyone greyed except China, whose life expectancy climbed **29 years** and nearly caught the West.
+### `highlight()` — line
+Draw many series, colour only the one that's the story; the rest stay grey.
 
-![highlight — life expectancy lines, China in colour](assets/highlight.png)
+![line chart demo](assets/highlight.png)
 
-### 2. `ranked_bars()` — bar
-Sorted magnitudes with one bar in colour. In 2007, a life in Japan ran **43 years** longer than one in Swaziland.
+### `ranked_bars()` — bar
+Sorted horizontal bars with the value at the end of each, and one bar called out.
 
-![ranked_bars — 2007 life expectancy, Swaziland highlighted](assets/ranked_bars.png)
+![bar chart demo](assets/ranked_bars.png)
 
-### 3. `scatter_labeled()` — scatter
-A grey cloud where only a few points get named — the exceptions that make the point *"money buys longer life, up to a point."*
+### `scatter_labeled()` — scatter
+Every point in the cloud, but only the few you name get a ring and a label.
 
-![scatter_labeled — GDP vs life expectancy, exceptions ringed](assets/scatter.png)
+![scatter plot demo](assets/scatter.png)
 
-### 4. `distribution()` — histogram
-Colours only the region past a threshold. By 2007, **58%** of countries were past 70.
+### `distribution()` — histogram
+A histogram that colours only the region past a threshold you choose.
 
-![distribution — life expectancy histogram past 70 in colour](assets/distribution.png)
+![histogram demo](assets/distribution.png)
 
-### 5. `paired_dots()` — dumbbell
-Two values per row joined by a bar with the gap printed on it. Most countries gained decades between 1952 and 2007 — **Zimbabwe lost 5**.
+### `paired_dots()` — dumbbell
+Two values per row joined by a bar with the gap printed on it, plus optional mean / standard-deviation bands.
 
-![paired_dots — 1952 vs 2007 dumbbell with mean bands](assets/paired_dots.png)
+![dumbbell plot demo](assets/paired_dots.png)
 
 ## Install
 
@@ -38,28 +38,27 @@ Two values per row joined by a bar with the gap printed on it. Most countries ga
 pip install "git+https://github.com/DarshiniMH/visualizations.git"
 ```
 
-Not on PyPI yet, so I install straight from GitHub — this works anywhere, including a Colab notebook. The only dependencies are matplotlib and numpy.
+Not on PyPI yet, so I install straight from GitHub — this works anywhere, including a Colab notebook. The only dependencies are matplotlib and numpy, and every function takes plain array-likes (lists, numpy arrays, pandas columns).
 
 ## Quickstart
 
-Paste this and you get a chart:
+Paste this and you get a chart — swap in your own arrays:
 
 ```python
 import numpy as np
 import darshini_viz as dv
 
-years = np.arange(1952, 2008, 5)
-lifeexp = {
-    "China":         [44, 51, 45, 58, 63, 64, 66, 67, 69, 70, 72, 73],
-    "United States": [68, 69, 70, 71, 71, 73, 75, 75, 76, 77, 77, 78],
+x = np.arange(12)
+series = {
+    "Series A": np.linspace(3, 7, 12),
+    "Series B": 5 + np.sin(x / 2),
 }
 
 fig, ax = dv.canvas()
-ax.set_xlim(1952, 2007); ax.set_ylim(40, 82)
-dv.highlight(ax, years, lifeexp, focus="China", accent=dv.TEAL)  # colour only China
-dv.frame(fig, ax, "China nearly caught up in fifty years",
-         "Life expectancy at birth", source="Source: Gapminder", unit="years")
-dv.save(fig, "china.png")
+ax.set_xlim(0, 11); ax.set_ylim(2, 8)
+dv.highlight(ax, x, series, focus="Series A", accent=dv.TEAL)  # colour only Series A
+dv.frame(fig, ax, "Line chart", "one series in focus, the rest as context")
+dv.save(fig, "chart.png")
 ```
 
 Every chart takes an `accent=` colour, so I match the colour to the story — `dv.CLAY` for a shortfall, `dv.GREEN` for good news, `dv.AMBER` to spotlight exceptions, or any hex.
@@ -78,7 +77,7 @@ The palette is one muted, editorial saturation so the accents harmonise:
 | Colour | For | | Colour | For |
 |---|---|---|---|---|
 | `TEAL` (default) | a steady claim | | `GREEN` | the good-news majority |
-| `CLAY` | a shortfall | | `BLUE` | the past |
+| `CLAY` | a shortfall | | `BLUE` | a cool / neutral series |
 | `AMBER` | the exceptions | | `VIOLET` | a distinct marker |
 
 ## What's in the repo
@@ -87,21 +86,19 @@ The palette is one muted, editorial saturation so the accents harmonise:
 |---|---|
 | `src/darshini_viz/core.py` | the whole library — one 200-line module |
 | `tests/test_smoke.py` | smoke tests |
-| `examples/gapminder_presentation.ipynb` | a Colab notebook that reproduces all five charts |
-| `assets/` | the five chart images in this README |
+| `examples/` | a runnable notebook that applies the library to a real dataset |
+| `assets/` | the demo images in this README |
 
 ## Notes & caveats
 
 - **Not on PyPI yet** — install from GitHub.
 - **matplotlib + numpy only, on purpose.** No maps or geographic charts; that needs a heavy geo dependency and I chose to keep the library small.
 - **Fonts.** The house font is Lato; on a machine without it (like Colab) it falls back to DejaVu Sans. That's deliberate — a fallback chain beats a broken chart.
-- **The Gapminder demo data stops at 2007**, so it's historical, not current.
 
 ## What I took away
 
 The hardest part wasn't drawing the charts — it was deciding what to *remove*. Once the style was fixed, every chart got easier, because I wasn't re-litigating fonts and gridlines each time; I only picked a colour. I also learned the difference between a script and a library the hard way: my charts looked right locally because I happened to have Lato installed, and fell back to a different font the moment anyone else ran them. A library has to work on someone else's machine, not just mine.
 
-## References
+## License
 
-- Data: [Gapminder](https://www.gapminder.org/)
-- License: [MIT](LICENSE)
+[MIT](LICENSE)
