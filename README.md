@@ -7,32 +7,32 @@ darshini-viz is a small matplotlib library I built that beautifies ordinary char
 
 The library covers the everyday chart types. The *style* — typeface, no box, dotted gridlines, labels on the data, grey for context — is identical across all of them; only the **colour** changes to fit what a chart is arguing. The images below are just illustrative demos on made-up numbers.
 
-### `highlight()` — line
-Draw many series, colour only the one that's the story; the rest stay grey.
+### Line chart
+`highlight()` — draw many series, colour only the one that's the story; the rest stay grey.
 **Best for** change over an ordered axis (usually time) — several series moving together, where one of them is the point.
 
 ![line chart demo](assets/highlight.png)
 
-### `ranked_bars()` — bar
-Sorted horizontal bars with the value at the end of each, and one bar called out.
+### Bar chart
+`ranked_bars()` — sorted horizontal bars with the value at the end of each, and one bar called out.
 **Best for** comparing one measure across categories and ranking them — when the order and the size of the gaps are the story.
 
 ![bar chart demo](assets/ranked_bars.png)
 
-### `scatter_labeled()` — scatter
-Every point in the cloud, but only the few you name get a ring and a label.
+### Scatter plot
+`scatter_labeled()` — every point in the cloud, but only the few you name get a ring and a label.
 **Best for** the relationship between two numeric variables — whether they move together, and which points break the pattern.
 
 ![scatter plot demo](assets/scatter.png)
 
-### `distribution()` — histogram
-A histogram that colours only the region past a threshold you choose.
+### Histogram
+`distribution()` — a histogram that colours only the region past a threshold you choose.
 **Best for** the shape of a single variable — where values cluster, how spread out they are, and how many fall past a line.
 
 ![histogram demo](assets/distribution.png)
 
-### `paired_dots()` — dumbbell
-Two values per row joined by a bar with the gap printed on it, plus optional mean / standard-deviation bands.
+### Dumbbell plot
+`paired_dots()` — two values per row joined by a bar with the gap printed on it, plus optional mean / standard-deviation bands.
 **Best for** a before-and-after or two-group comparison per category, where the change — the gap — matters more than either value alone.
 
 ![dumbbell plot demo](assets/paired_dots.png)
