@@ -3,22 +3,34 @@
 **What if every chart had to make a point, instead of just showing numbers?**
 darshini-viz is a small matplotlib library I built that enforces exactly one visual argument per chart.
 
-![My five house charts, one design language](assets/gallery.png)
-<sup>The five charts, rendered on Gapminder life-expectancy data.</sup>
+## The five charts
 
-## What it does
+Each is rendered on real [Gapminder](https://www.gapminder.org/) data. The style — typeface, no box, dotted gridlines, labels on the data, grey for context — is identical across all five; only the **colour** changes to fit what the chart is arguing.
 
-I wanted charts that argue a claim the way good newspaper graphics do — where your eye lands on the point before you read a word. So I fixed the *style* and made *colour* the only thing that changes, chosen per chart to fit the story. Grey always means context; the one colour is the claim. The result is five charts that read as one family:
+### 1. `highlight()` — line
+Many series, one is the story: everyone greyed except China, whose life expectancy climbed **29 years** and nearly caught the West.
 
-| Function | I reach for it when… | Kind |
-|---|---|---|
-| `highlight()` | many lines and one of them is the story | line |
-| `ranked_bars()` | I'm comparing magnitudes across categories | bar |
-| `scatter_labeled()` | a relationship where a few points deserve names | scatter |
-| `distribution()` | one variable with a threshold worth arguing about | histogram |
-| `paired_dots()` | two values per row and the gap is the point | dumbbell |
+![highlight — life expectancy lines, China in colour](assets/highlight.png)
 
-On the Gapminder demo they surface the story without me labelling everything: China gained **29 years** of life expectancy from 1952 to 2007, **58%** of countries crossed **70**, and Zimbabwe *lost* **5 years** while Oman gained **38**.
+### 2. `ranked_bars()` — bar
+Sorted magnitudes with one bar in colour. In 2007, a life in Japan ran **43 years** longer than one in Swaziland.
+
+![ranked_bars — 2007 life expectancy, Swaziland highlighted](assets/ranked_bars.png)
+
+### 3. `scatter_labeled()` — scatter
+A grey cloud where only a few points get named — the exceptions that make the point *"money buys longer life, up to a point."*
+
+![scatter_labeled — GDP vs life expectancy, exceptions ringed](assets/scatter.png)
+
+### 4. `distribution()` — histogram
+Colours only the region past a threshold. By 2007, **58%** of countries were past 70.
+
+![distribution — life expectancy histogram past 70 in colour](assets/distribution.png)
+
+### 5. `paired_dots()` — dumbbell
+Two values per row joined by a bar with the gap printed on it. Most countries gained decades between 1952 and 2007 — **Zimbabwe lost 5**.
+
+![paired_dots — 1952 vs 2007 dumbbell with mean bands](assets/paired_dots.png)
 
 ## Install
 
@@ -76,7 +88,7 @@ The palette is one muted, editorial saturation so the accents harmonise:
 | `src/darshini_viz/core.py` | the whole library — one 200-line module |
 | `tests/test_smoke.py` | smoke tests |
 | `examples/gapminder_presentation.ipynb` | a Colab notebook that reproduces all five charts |
-| `assets/` | the images in this README |
+| `assets/` | the five chart images in this README |
 
 ## Notes & caveats
 
