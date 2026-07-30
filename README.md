@@ -40,7 +40,7 @@ The library covers the everyday chart types. The *style* — typeface, no box, d
 ## Install
 
 ```bash
-pip install "git+https://github.com/DarshiniMH/visualizations.git"
+pip install "git+https://github.com/DarshiniMH/visualizations.git@main"
 ```
 
 Not on PyPI yet, so I install straight from GitHub — this works anywhere, including a Colab notebook. The only dependencies are matplotlib and numpy, and every function takes plain array-likes (lists, numpy arrays, pandas columns).
