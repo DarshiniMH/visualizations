@@ -144,8 +144,9 @@ def distribution(ax, values, bins=28, mark=None, mark_label=None, above=True,
     if mark is None: return
     ax.axvline(mark, color=INK, lw=0.9, zorder=5)
     if mark_label:
-        ax.text(mark + np.ptp(ax.get_xlim()) * 0.015, max(counts) * 0.98,
-                mark_label, fontsize=8.8, family=FONT, color=INK, va="top", zorder=6)
+        ax.set_ylim(0, max(counts) * 1.20)      # headroom so the label clears the bars
+        ax.text(mark + np.ptp(ax.get_xlim()) * 0.01, max(counts) * 1.06,
+                mark_label, fontsize=8.8, family=FONT, color=INK, va="bottom", zorder=6)
 
 
 def paired_dots(ax, labels, a, b, a_name="A", b_name="B", accent=None, start=None,
